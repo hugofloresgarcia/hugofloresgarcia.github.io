@@ -9,3 +9,7 @@ Gemfile.lock
 .envs/
 .ssh_config
 .ssh_known_hosts
+_cv/cv-full.tex
+_cv/patents-unpublished.tex
+_cv/*.pdf
+_cv/build/

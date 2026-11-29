@@ -1,0 +1,494 @@
+\documentclass{resume}
+\usepackage{bibentry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lipsum}
+
+\makeatletter
+\renewcommand\BR@b@bibitem[2][]{\let\H@item\item
+  \ifx\relax#1\relax\BR@bibitem{#2}\else\BR@bibitem[#1]{#2}\fi
+  \BR@c@bibitem{#2}}
+\makeatother
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=magenta,
+    pdftitle={Hugo Flores Garcia (CV)},
+    pdfpagemode=FullScreen,
+}
+
+\setlength{\emergencystretch}{2em}
+
+\name{Hugo Flores García}
+
+\begin{document}
+\makeheader
+  \nobibliography{ref}
+  \bibliographystyle{abbrv}
+
+\centerline{\textbf{email:} hugggofloresgarcia@gmail.com}
+
+\centerline{\textbf{web:} \href{https://hugofloresgarcia.art/}{hugofloresgarcia.art}}
+
+
+\begin{ResumeSection}{bio}
+\hspace{\parindent} \hspace{\parindent} \hspace{\parindent} \hspace{\parindent}
+I perform research at the intersection of music, machine learning, and human computer interaction. I’m interested in building interfaces for musical expression, powered by deep learning.
+
+\end{ResumeSection}
+
+\begin{ResumeSection}{education}
+    \begin{ResumeSubsection}{org={Northwestern University},location={Evanston, IL}, position={Ph.D. in Computer Science},duration={2020 - 2025\hspace{-22pt}}}
+    \newline
+    Conferred Sept 5, 2025. Advisor: Bryan Pardo.
+    \newline
+    Dissertation: \textit{The Neural Tape Loop: Controllable and Expressive Generative Modeling for the Sound Arts}.
+    \end{ResumeSubsection}
+    \begin{ResumeSubsection}{org={Georgia Southern University},location={Statesboro, GA},position={B.S. in Electrical Engineering},duration={2016 - 2020}\hspace{-12pt}}
+    \newline
+    Conferred Dec 11, 2020.
+    \end{ResumeSubsection}
+\end{ResumeSection}
+
+\begin{ResumeSection}{experience}
+
+    \begin{ResumeSubsection}{org=Adobe Research ,location={San Francisco, CA},position={Research Scientist},duration={2025.09 - Present}}
+        \begin{itemize}
+            \item Artist-centered controls for generative sound.
+            \item Sketch2Sound (developed during the 2024 internship) shipped in Adobe Firefly (Generate Sound Effects, July 2025) and Adobe Premiere on iPhone (Sept 2025).
+            \item Presented Project Sound Bender at Adobe MAX 2026 Sneaks.
+            \item Sound morphing research: SMORPH (ISMIR 2026) and Mix2Morph (ICASSP 2026).
+        \end{itemize}
+    \end{ResumeSubsection}
+
+
+    \begin{ResumeSubsection}{org=Adobe Research ,location={San Francisco, CA},position={Research Intern},duration={2024.06 - 2025.02}}
+        \begin{itemize}
+            \item Advisors: Prem Seetharaman, Oriol Nieto, Justin Salamon.  Sound generation via vocal imitations.
+        \end{itemize}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Descript ,location={Remote},position={Research Intern},duration={2022.09 - 2023.05}}
+        \begin{itemize}
+            \item Advisor: Prem Seetharaman. Music Generation with Masked Transformers.
+        \end{itemize}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Spotify ,location={Remote},position={Research Intern, Audio Intelligence},duration=2022.06 - 2022.09}
+        \begin{itemize}
+            \item Advisors: Rachel Bittner and Jan Van Balen. Text-guided audio effects.
+        \end{itemize}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Northwestern University ,location={Evanston, IL},position={Research Assistant, Interactive Audio Lab},duration=2020.08 - 2025.09}
+        \begin{itemize}
+            \item Advisor: Bryan Pardo. Deep Learning Systems for AI Music Co-Creation.
+        \end{itemize}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Audacity (Google Summer of Code),location={Remote},position={Developer},duration=2021.05-2021.09}
+        \begin{itemize}
+            \item Source Separation and Extensible Deep Learning Tools
+        \end{itemize}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Georgia Southern University ,location={Statesboro, GA},position={Research Assistant},duration=2018.08 - 2020.05}
+        \begin{itemize}
+            \item Advisor: Fernando Ríos. Accessible Digital Musical Instruments with EEG sensors.
+        \end{itemize}
+    \end{ResumeSubsection}
+
+\end{ResumeSection}
+
+\begin{ResumeSection}{publications}
+
+    \begin{enumerate}
+        \item \bibentry{chu2026smorph}
+        \item \bibentry{floresgarcia2026neuraltapeloop}
+        \item \bibentry{novack2026lmdm}
+        \item \bibentry{chu2026mix2morph}
+        \item \bibentry{kim2026livemusicagents}
+        \item \bibentry{paradise2025wham}
+        \item \bibentry{cwitkowitz2025harp3}
+        \item \bibentry{oreilly2025tria}
+        \item \bibentry{floresgarcia2025dissertation}
+        \item \bibentry{floresgarcia2025unsound}
+        \item \bibentry{floresgarcia2024sketch2sound}
+        \item \bibentry{barnett2024musicalroots}
+        \item \bibentry{benetatos2024harp2}
+        \item \bibentry{oreilly2024anythingtodrums}
+        \item \bibentry{floresgarcia2024clavenet}
+        \item \bibentry{floresgarcia2024tokentelephone}
+        \item \bibentry{flores2023HARP}
+        \item \bibentry{flores2023ISMIR}
+        \item \bibentry{flores2021deep}
+        \item \bibentry{flores2021leveraging}
+    \end{enumerate}
+
+\end{ResumeSection}
+
+\begin{ResumeSection}{patents}
+
+    \begin{enumerate}
+        \item \bibentry{patent12682933}
+        \ifdefined\fullcv
+        \input{patents-unpublished}
+        \fi
+        \item \bibentry{patent19094093}
+        \ifdefined\fullcv\else
+        \item Two additional U.S. patent applications, filed 2026; pending.
+        \fi
+    \end{enumerate}
+
+\end{ResumeSection}
+
+\begin{ResumeSection}{Adobe MAX Sneaks}
+    \begin{ResumeSubsection}{org=Project Sound Bender,position={Presenter, Adobe MAX 2026 Sneaks (Miami Beach, FL)},duration=Nov 11 2026}
+    \newline
+    Live on-stage demo of a research prototype: describe a sound in a text prompt to pull it out of a finished mix, then explore and shape variations on an interactive sound canvas synchronized to video. \newline See \url{https://labs.adobe.com/sneaks/sound-bender}
+    \end{ResumeSubsection}
+\end{ResumeSection}
+
+\begin{ResumeSection}{art installations}
+
+    \begin{ResumeSubsection}{org=Token Telephone,position={ NIME 2024 Conference (Utrecht, NL), Experimental Sound Studio (Chicago, USA) },duration=2024}
+    \newline
+    Quadraphonic Interactive Neural Sound Installation. Collaboration with Stephan Moore. demo: \url{https://www.youtube.com/watch?v=vEaYoEgtSUo&t}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Salad Bowl,position={ NeurIPS 2023 Creative AI },duration=2023}
+    \newline
+    Interactive Neural Sound Installation. Collaboration with Stephan Moore and Bryan Pardo.
+    \end{ResumeSubsection}
+
+\end{ResumeSection}
+
+\begin{ResumeSection}{Selected Compositions}
+    \begin{ResumeSubsection}{org=MATADORA,position={world premiere at the Dance Center of Columbia College Chicago, Chicago, IL},duration=September 2026}
+    \newline
+    Sound design, with Samuel Osorio, for MATADORA by INSÉKTA, a full-length Latine Futurist dance theater work directed by Camila Rivero Pooley. Built from improvised studio sessions into a chaptered show score run from Ableton Live. Co-produced by Synapse Arts; presented with CLATA’s Destinos: 9th Chicago International Latino Theater Festival. See \url{https://www.insekta.art}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=unsound objects,position={premiered at CLEAT series in Chicago, IL, USA},duration=March 2025}
+    \newline
+    for text-prompted generative neural network and 8-channel digital mixer. published at ICMC 2025.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=The Ritual - All in Good Time
+,position={exhibited at the Museum Folkwang in Essen, Germany},duration=Sept 2024}
+    \newline
+    commissioned by Vietnamese media artist Ngoc Nau for their 3-channel video installation All in Good Time (2024). OP-1, electronics, and RAVE models. Released with 1473 Records.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=world of mouth,position={premiered at Experimental Sound Studio, Chicago},duration=Feb 2024}
+    \newline
+    8 channel fixed media composition. Sonic environments built by vocal gestures processed by a generative model. Featured in UNPOP exhibition at Burning Man 2024 and UNPOP REDUX at the University of Alberta's Sound Studies Institute Gallery.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=confluyo yo,position={premiered at ISMIR 2023 in Milan, Italy},duration=November 2023}
+    \newline
+    for tenor saxophone and a generative sound model.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=flowerbeds,position={premiered at Channel Noise 2019 at Georgia Southern University},duration=2019}
+    \newline
+    audiovisual live coding.
+    \end{ResumeSubsection}
+
+\end{ResumeSection}
+
+\begin{ResumeSection}{Selected Performances}
+    \begin{ResumeSubsection}{org=Sixty on Stage: Sonic Becomings,position={Elastic Arts, Chicago},duration=November 18th 2026}
+    \newline
+    Duo with Samuel Osorio for guitars, computers, and found sounds, performed on CLEAT, Elastic Arts’ 16-speaker overhead sound system. Presented by Sixty Inches From Center and Atmospheric Music Alliance.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Ramova Theatre,position={Chicago, IL},duration=October 17th 2026}
+    \newline
+    With Cabeza de Chivo, supporting Balthvs.  See \url{https://www.cabezadechivo.com}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=¡aguante tacuazín! at A Great Big Lake,position={Belmont Rocks, Chicago},duration=July 11th 2026}
+    \newline
+    Put together a group of friends and family to improvise a set of ambient music based on cumbia, son, samba and merengue (electric bass, electronics, bird sounds), at StretchMetal x Lake Effect Records’ A Great Big Lake. Recording at \url{https://hugofloresgarcia.art/aguante-tacuazin/}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Thalia Hall,position={Chicago, IL},duration=June 5th 2026}
+    \newline
+    With Cabeza de Chivo, headlining, with Vatos Tristes.  See \url{https://www.cabezadechivo.com}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Thalia Hall,position={Chicago, IL},duration=July 9th 2025}
+    \newline
+    With Cabeza de Chivo, supporting Son Rompe Pera.  See \url{https://www.cabezadechivo.com}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Empty Bottle,position={Chicago, IL},duration=June 13th 2025}
+    \newline
+    With Cabeza de Chivo (EP Release).  See \url{https://www.cabezadechivo.com}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=ICMC 2025,position={Boston, MA},duration=June 11th 2025}
+    \newline
+    Improvisation with my generative text-to-sound instrument, unsound objects. \newline See \url{https://www.hugofloresgarcia.art/interfaces#unsound-objects}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Boston AI Music Meetup 2025,position={Boston, MA},duration=April 2025}
+    \newline
+    Improvisation with my generative text-to-sound instrument, unsound objects.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=CLEAT,position={Elastic Arts Chicago, Chicago},duration=March 2025}
+    \newline
+    Improvisation with my generative text-to-sound instrument, unsound objects.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Improvised Music Series,position={Elastic Arts Chicago, Chicago},duration=November 2024}
+    \newline
+    Improvisation with augmented/prepared guitar, electronics, and AudioStellar and RAVE models.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=StretchMetal's Drone Rodeo,position={the Hideout, Chicago},duration=March 2024}
+    \newline
+    40 mins of improvised ambient with synths, electronics, neural networks (AudioStellar) and markov chains. full performance available at \url{https://www.youtube.com/watch?v=T6eGKgeG7o0}.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Chicago Creative Machines,position={Experimental Sound Studio, Chicago},duration=Feb 2024}
+    \newline
+    improvisation with AudioStellar and bass guitar. full performance available at \url{https://www.youtube.com/live/NfhlRH5k-bg?si=YeXQcjNr1NrtuqZ2&t=5001}.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=ISMIR 2023,position={Politecnico Di Milano, Italy},duration=Nov 2023}
+    \newline
+    performed "confluyo yo" with Bryan Pardo, as part of ISMIR 2023's music program.
+    \end{ResumeSubsection}
+\end{ResumeSection}
+
+\begin{ResumeSection}{Open Source Software}
+    \begin{ResumeSubsection}{org=cenote,,duration=2025 - 2026, position=Developer}
+    \newline
+    Cenote is a frequency-shifting chorus/delay and vibrato guitar pedal based on the OP-1’s cwo effect, with open-source firmware for the Electrosmith Daisy (PedalPCB Terrarium, later ported to the FunBox platform).
+    \newline See \url{https://floreselectronics.com/cenote}.
+    \newline Code: \url{https://github.com/hugofloresgarcia/terrarium-pedals},
+    \newline \url{https://github.com/hugofloresgarcia/FunBox}.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=unloop,,duration=2023 - 2024, position=Developer}
+    \newline
+    Unloop is a looper pedal in Max/MSP that uses generative modeling to not repeat itself.
+    \newline See \url{https://github.com/hugofloresgarcia/unloop}.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=HARP,,duration=2023 - 2024, position=Technical Lead}
+    \newline
+    HARP is a sample editor that allows for hosted, asynchronous, remote processing of audio with machine learning. See \url{https://github.com/TEAMuP-dev/HARP}.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=nesquik,,duration=2023}
+    \newline
+    Nesquik is a vampnet-based audio effect that will transform any instrumental music audio into an “8-bit”, NES-style chiptune. See \url{https://huggingface.co/spaces/hugggof/nesquik}.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Audacity (Audio Editor),position=Developer,duration=2021 - 2022}
+    \newline
+    Contributed a software framework that lets deep learning practitioners easily integrate their own PyTorch models into the open-source Audacity DAW. This lets ML audio researchers put tools in the hands of sound artists without doing DAW-specific development work.
+    \newline See \url{https://interactiveaudiolab.github.io/project/audacity.html}.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=torchopenl3 ,duration=2020 - Present}
+    \newline
+    A PyTorch port of the OpenL3 audio embedding model. \newline Used as class materials for \href{https://interactiveaudiolab.github.io/teaching/eecs352.html}{CS 352 - Machine Perception of Music and Audio}
+    \newline See \url{https://github.com/hugofloresgarcia/torchopenl3}.
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Philharmonia Dataset ,duration=2020 - Present}
+    \newline
+    PyTorch dataset bindings for the Philharmonia Orchestra sound samples. \newline Used as class materials for \href{https://interactiveaudiolab.github.io/teaching/eecs352.html}{CS 352 - Machine Perception of Music and Audio}
+    \newline See \url{https://github.com/hugofloresgarcia/philharmonia-dataset}.
+    \end{ResumeSubsection}
+\end{ResumeSection}
+
+\begin{ResumeSection}{Talks and Tutorials}
+    \begin{ResumeSubsection}{org=Controllable and Expressive Generative Modeling for Sound Design in Filmmaking, position={ACM SIGGRAPH Digital Arts Community SPARKS},duration=April 24 2026}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Expressive Sound Generative Modelling via Vocal Gestures and Sound Morphing, position={UC Berkeley CNMAT OpenLab},duration=Jan 29 2026}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Controllable and Expressive Generative Modelling for the Sound Arts, position={UCSD},duration=May 22 2025}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Controllable and Expressive Generative Modelling for the Sound Arts, position={Boston AI Music Meetup},duration=April 10 2025}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Controllable and Expressive Generative Modelling for the Sound Arts, position={MIT CSAIL Invited HCI Seminar },duration=April 8 2025}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=The Voice is the Interface and Other Techniques for VampNet, position={Bay Innovative Signal Hackers (BISH) Bash},duration=August 1 2024}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Compositional Techniques for VampNet, position={AI Music Reading Group, MIT Media Lab},duration=April 15 2024}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=generative sound for the sonic arts!, position={Chicago Creative Machines, Experimental Sound Studio},duration=Feb 25 2024}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=writing about music is like dancing about architecture!, position={GLASS Human-Centered AI Music Symposium, Northwestern University},duration=Jan 26 2024}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=VampNet: Music Generation via Masked Transformers, position={Spotify MIQ Reading Group},duration=September 6 2023}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Few-Shot and Zero-Shot Learning for Music Information Retrieval (tutorial), position={ISMIR 2022, with Yu Wang and Jeong Choi},duration=December 4 2022}
+    \newline
+    Tutorial web book: \url{https://music-fsl-zsl.github.io/tutorial}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Deep Learning for Music Interfaces, position={Universidad Nacional Autónoma de México (UNAM)},duration=April 6 2022}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Deep Learning Tools For Audacity: Helping Researchers Expand the Artist's Toolkit ,position={Neural Audio Synthesis Hackathon (NASH) Workshop},duration=December 12 2021}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Leveraging Hierarchical Structures for Few-Shot Musical Instrument Recognition, position={ISMIR 2021},duration=November 9 2021}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Deep Learning Tools For Audacity: Helping Researchers Expand the Artist's Toolkit ,position={Bay Innovative Signal Hackers (BISH) Bash},duration=October 27 2021}
+    \end{ResumeSubsection}
+
+\end{ResumeSection}
+
+\begin{ResumeSection}{press}
+    \begin{itemize}
+        \item Katy Cowan. ``‘It’s going to be scary’: a week on from Adobe MAX 2026, creatives get honest about the future.'' \textit{Creative Boom}, Nov 18, 2026.
+        \item Ana Maria Constantin. ``Adobe’s MAX Sneaks trade the prompt for brushes, drags and gestures.'' \textit{The Next Web}, Nov 12, 2026.
+        \item Andy Stout. ``Adobe MAX 2026 Sneaks: two of 10 research projects you can try now.'' \textit{RedShark News}, Nov 2026.
+        \item Jess Weatherbed. ``Adobe’s AI experiments let you walk around in photos and interview your characters.'' \textit{The Verge}, Nov 11, 2026.
+        \item Kate Fishman. ``We Are One Step Closer to Understanding Whales. What Now?'' \textit{Atmos}, Jan 5, 2026.
+        \item Joe Foley. ``Adobe's new Premiere Mobile app will have you purring into your iPhone.'' \textit{Creative Bloq}, Sept 30, 2025.
+        \item Matt Jancer. ``Adobe’s Got a New, Free Video Editing App for iPhone.'' \textit{VICE}, Sept 30, 2025.
+        \item Erik Naso. ``Adobe Premiere comes to iPhone.'' \textit{Newsshooter}, Sept 4, 2025.
+        \item Chris O'Falt. ``Adobe Firefly Now Lets You Sculpt Sound Effects with Your Own Voice.'' \textit{IndieWire}, July 22, 2025.
+        \item Melvin Hipolito. ``Adobe Firefly adds AI sound \& video tools to boost creativity.'' \textit{IT Brief Australia}, July 18, 2025.
+        \item Jess Weatherbed. ``Adobe’s new AI tool turns silly noises into realistic audio effects.'' \textit{The Verge}, July 17, 2025.
+        \item Sabrina Ortiz. ``Adobe Firefly can now generate AI sound effects for videos - and I'm seriously impressed.'' \textit{ZDNET}, July 17, 2025.
+        \item Chris McKay. ``Adobe Firefly Can Now Create Sound Effects With Your Voice and Adds More Advanced Video Capabilities.'' \textit{Maginative}, July 17, 2025.
+        \item Ken Yeung. ``Who Needs Stock Sound? Adobe Firefly Now Generates Audio Effects on Command.'' \textit{The AI Economy}, July 17, 2025.
+        \item Jackson Chung. ``Adobe Firefly’s New AI-Powered Audio Tool Can Turn Random Noises into Realistic Sound Effects.'' \textit{TechEBlog}, July 17, 2025.
+        \item Kate Garibaldi. ``You Can Create Video Sound Effects Using Your Voice in Adobe Firefly.'' \textit{PetaPixel}, June 27, 2025.
+        \item Mascha Deikova. ``Adobe Firefly Sound Generator Debuts -- Custom SFX Guided by Your Voice.'' \textit{CineD}, June 27, 2025.
+        \item ``Hugo Flores García: AI and the Art of Sound.'' \textit{Northwestern University Center for Human-Computer Interaction + Design}, Featured PhD Students, 2025.
+        \item Matthias Bastian. ``Adobe's new AI tool lets sound designers create audio by humming and mimicking sounds.'' \textit{The Decoder}, Dec 22, 2024.
+        \item Frederic Lardinois. ``Adobe's Project Super Sonic uses AI to generate sound effects for your videos.'' \textit{TechCrunch}, Oct 15, 2024.
+        \item Hannah Edgar. ``An AI cyborg and an orchestra are about to collide onstage in Chicago.'' \textit{WBEZ Chicago}, Mar 11, 2024.
+        \item Michelle Mohney. ``Centering Sound Artists in Generative Music.'' \textit{Northwestern Engineering News}, Feb 7, 2024.
+        \item ``Building Tools to Enhance Creative Expression.'' \textit{Northwestern Engineering, Computer Science News}, Dec 13, 2021.
+    \end{itemize}
+\end{ResumeSection}
+
+\begin{ResumeSection}{honors and awards}
+    \begin{ResumeSubsection}{org=ICASSP Outstanding Reviewer Award,position={ICASSP 2023 },duration=2023}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Best Paper Award - Leveraging Hierarchical Structures for Few Shot Musical Instrument Recognition,position={ISMIR 2021 },duration=2021}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Cognitive Science Fellowship ,position={Northwestern University},duration=2020 - 2021}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Lewis and Charlene Stewart Jazz Scholarship ,position={Georgia Southern University},duration=2016 - 2020}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Coastal Jazz Scholarship ,position={Coastal Jazz Association},duration= 2019}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Undergraduate Research Grant ,position={Georgia Southern University},duration= 2018}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Honors Program 1906 Scholarship ,position={Georgia Southern University},duration= 2016-2020}
+    \end{ResumeSubsection}
+
+\end{ResumeSection}
+
+
+\begin{ResumeSection}{skills}
+    \newcommand{\skill}[2]{\textbf{#1} - #2}
+
+        \begin{itemize}
+            \item \skill{Programming Languages}
+                {\textit{Expert:} Python, C/C++,
+                 \textit{Intermediate}: Javascript, Lua (norns)}
+            \item \skill{Machine Learning}{
+                \textit{Expert:} PyTorch, libtorch, Scipy, Numpy, Scikit-learn}
+            \item \skill{Creative Coding}{
+                 \textit{Expert:} SuperCollider, Max/MSP/Jitter,
+                 \textit{Intermediate:} OpenFrameworks, P5js, PureData, JUCE }
+            \item \skill{Music Production}{Logic Pro, Ableton Live}
+            \item \skill{Languages}{I can read/write/speak English and Spanish natively.}
+        \end{itemize}
+\end{ResumeSection}
+
+
+\begin{ResumeSection}{teaching}
+
+    \begin{ResumeSubsection}{org=Instructor ,position={Northwestern University},duration=Spring 2024}
+    \newline
+    Computing Everywhere. Human-Computer Interfaces for Musicking (with Annie Chu)
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Instructor ,position={Northwestern University},duration=Winter 2024}
+    \newline
+    Computing Everywhere Workshop. Generative AI (with Julia Barnett)
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Teaching Assistant ,position={Northwestern University},duration=Spring 2022}
+    \newline
+    COMP\_SCI 497 -- Digital Musical Instrument Design
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Teaching Assistant ,position={Northwestern University},duration=Fall 2021}
+    \newline
+    EECS 349 -- Intro to Machine Learning
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Teaching Assistant ,position={Georgia Southern University},duration=2018 - 2019}
+    \newline
+    Electric Circuit Analysis
+    \end{ResumeSubsection}
+
+\end{ResumeSection}
+
+
+\begin{ResumeSection}{service}
+    \begin{ResumeSubsection}{org=Reviewer ,position={ICASSP 2023, 2024, 2026, 2027},duration=2027}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Reviewer ,position={ISMIR 2024, 2026},duration=2026}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Program Committee ,position={AI for Music (AI4Music) Workshop at NeurIPS 2025},duration=2025}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Reviewer ,position={NeurIPS 2025 Creative AI Track},duration=2025}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Reviewer ,position={Interspeech 2025},duration=2025}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Reviewer ,position={CHI 2024},duration=2024}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Member ,position={ISMIR Open Review Survey Team},duration=2023 - 2024}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Reviewer ,position={WASPAA 2023},duration=2023}
+    \end{ResumeSubsection}
+
+    \begin{ResumeSubsection}{org=Board Member ,position={Latin@CS - Northwestern University},duration=Fall 2021}
+    \end{ResumeSubsection}
+
+\end{ResumeSection}
+
+
+\end{document}
