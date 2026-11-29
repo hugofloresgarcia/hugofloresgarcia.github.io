@@ -61,7 +61,6 @@ You can reach them
 <div class="fun-divider"></div>
 <div style="text-align: center;">
   <p> to find out where I'm musicking next, have a look at my <a href="https://instagram.com/hugofloresgarcia">instagram!</a></p>
-<p>🤖 <strong>machine-written</strong> · human edit pending</p>
   <p> to listen to my music, visit <a href="https://music.hugofloresgarcia.art">music.hugofloresgarcia.art</a> 🎶</p>
 </div>
 

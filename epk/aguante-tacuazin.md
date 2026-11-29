@@ -5,8 +5,6 @@ permalink: /epk/aguante-tacuazin
 epk_back: true
 ---
 
-<p>🤖 <strong>machine-written</strong> · human edit pending</p>
-
 <div class="epk-hero">
   <h1>¡aguante, tacuazín!</h1>
   <p class="epk-tagline">ambient latino</p>

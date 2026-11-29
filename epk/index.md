@@ -4,8 +4,6 @@ title: press kits
 permalink: /epk/
 ---
 
-<p>🤖 <strong>machine-written</strong> · human edit pending</p>
-
 <div class="epk-hero">
   <h1>press kits</h1>
   <p class="epk-tagline">electronic press kits for hugo flores garcía &amp; projects</p>
