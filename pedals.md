@@ -3,6 +3,8 @@ layout: page
 title: pedals
 ---
 
+<p>🤖 <strong>machine-written</strong> · human edit pending</p>
+
 <p><em>the highlights (cenote, se trabó esta mierda, vaca and more) now live at <a href="https://floreselectronics.com">flores electronics</a>, the family workshop i run with my brother daniel. everything else stays here.</em></p>
 
 <div class="fun-divider"></div>

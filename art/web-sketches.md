@@ -7,6 +7,8 @@ permalink: /art/web-sketches
 ## the cabeza de chivo website
 check out the [cabeza de chivo website](https://cabezadechivo.com) -- I built and designed it with Camilla Forte's help!
 
+> 🤖 **machine-written** · human edit pending
+
 ## cabeza de chivo web sketches (2026)
 
 - [chivo fantasma](https://cabezadechivo.com/chivo-fantasma)

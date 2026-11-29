@@ -5,6 +5,8 @@ permalink: /epk/hfg
 epk_back: true
 ---
 
+<p>🤖 <strong>machine-written</strong> · human edit pending</p>
+
 <div class="epk-hero">
   <h1>hugo flores garcía</h1>
   <p class="epk-tagline">Honduran computer musician &amp; improviser — guitars, sound objects, and neural networks</p>
