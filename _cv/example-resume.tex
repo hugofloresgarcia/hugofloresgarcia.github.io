@@ -101,28 +101,30 @@ I perform research at the intersection of music, machine learning, and human com
 
 \end{ResumeSection}
 
-\begin{ResumeSection}{publications}
+\newcommand{\fullonly}[1]{\ifdefined\fullcv #1\fi}
+
+\begin{ResumeSection}{\ifdefined\fullcv publications\else selected publications\fi}
 
     \begin{enumerate}
         \item \bibentry{chu2026smorph}
         \item \bibentry{floresgarcia2026neuraltapeloop}
-        \item \bibentry{novack2026lmdm}
-        \item \bibentry{chu2026mix2morph}
-        \item \bibentry{kim2026livemusicagents}
+        \fullonly{\item \bibentry{novack2026lmdm}}
+        \fullonly{\item \bibentry{chu2026mix2morph}}
+        \fullonly{\item \bibentry{kim2026livemusicagents}}
         \item \bibentry{paradise2025wham}
-        \item \bibentry{cwitkowitz2025harp3}
-        \item \bibentry{oreilly2025tria}
-        \item \bibentry{floresgarcia2025dissertation}
-        \item \bibentry{floresgarcia2025unsound}
+        \fullonly{\item \bibentry{cwitkowitz2025harp3}}
+        \fullonly{\item \bibentry{oreilly2025tria}}
+        \fullonly{\item \bibentry{floresgarcia2025dissertation}}
+        \fullonly{\item \bibentry{floresgarcia2025unsound}}
         \item \bibentry{floresgarcia2024sketch2sound}
         \item \bibentry{barnett2024musicalroots}
-        \item \bibentry{benetatos2024harp2}
-        \item \bibentry{oreilly2024anythingtodrums}
+        \fullonly{\item \bibentry{benetatos2024harp2}}
+        \fullonly{\item \bibentry{oreilly2024anythingtodrums}}
         \item \bibentry{floresgarcia2024clavenet}
         \item \bibentry{floresgarcia2024tokentelephone}
-        \item \bibentry{flores2023HARP}
+        \fullonly{\item \bibentry{flores2023HARP}}
         \item \bibentry{flores2023ISMIR}
-        \item \bibentry{flores2021deep}
+        \fullonly{\item \bibentry{flores2021deep}}
         \item \bibentry{flores2021leveraging}
     \end{enumerate}
 
@@ -357,34 +359,6 @@ I perform research at the intersection of music, machine learning, and human com
     \begin{ResumeSubsection}{org=Deep Learning Tools For Audacity: Helping Researchers Expand the Artist's Toolkit ,position={Bay Innovative Signal Hackers (BISH) Bash},duration=October 27 2021}
     \end{ResumeSubsection}
 
-\end{ResumeSection}
-
-\begin{ResumeSection}{press}
-    \begin{itemize}
-        \item Katy Cowan. ``‘It’s going to be scary’: a week on from Adobe MAX 2026, creatives get honest about the future.'' \textit{Creative Boom}, Nov 18, 2026.
-        \item Ana Maria Constantin. ``Adobe’s MAX Sneaks trade the prompt for brushes, drags and gestures.'' \textit{The Next Web}, Nov 12, 2026.
-        \item Andy Stout. ``Adobe MAX 2026 Sneaks: two of 10 research projects you can try now.'' \textit{RedShark News}, Nov 2026.
-        \item Jess Weatherbed. ``Adobe’s AI experiments let you walk around in photos and interview your characters.'' \textit{The Verge}, Nov 11, 2026.
-        \item Kate Fishman. ``We Are One Step Closer to Understanding Whales. What Now?'' \textit{Atmos}, Jan 5, 2026.
-        \item Joe Foley. ``Adobe's new Premiere Mobile app will have you purring into your iPhone.'' \textit{Creative Bloq}, Sept 30, 2025.
-        \item Matt Jancer. ``Adobe’s Got a New, Free Video Editing App for iPhone.'' \textit{VICE}, Sept 30, 2025.
-        \item Erik Naso. ``Adobe Premiere comes to iPhone.'' \textit{Newsshooter}, Sept 4, 2025.
-        \item Chris O'Falt. ``Adobe Firefly Now Lets You Sculpt Sound Effects with Your Own Voice.'' \textit{IndieWire}, July 22, 2025.
-        \item Melvin Hipolito. ``Adobe Firefly adds AI sound \& video tools to boost creativity.'' \textit{IT Brief Australia}, July 18, 2025.
-        \item Jess Weatherbed. ``Adobe’s new AI tool turns silly noises into realistic audio effects.'' \textit{The Verge}, July 17, 2025.
-        \item Sabrina Ortiz. ``Adobe Firefly can now generate AI sound effects for videos - and I'm seriously impressed.'' \textit{ZDNET}, July 17, 2025.
-        \item Chris McKay. ``Adobe Firefly Can Now Create Sound Effects With Your Voice and Adds More Advanced Video Capabilities.'' \textit{Maginative}, July 17, 2025.
-        \item Ken Yeung. ``Who Needs Stock Sound? Adobe Firefly Now Generates Audio Effects on Command.'' \textit{The AI Economy}, July 17, 2025.
-        \item Jackson Chung. ``Adobe Firefly’s New AI-Powered Audio Tool Can Turn Random Noises into Realistic Sound Effects.'' \textit{TechEBlog}, July 17, 2025.
-        \item Kate Garibaldi. ``You Can Create Video Sound Effects Using Your Voice in Adobe Firefly.'' \textit{PetaPixel}, June 27, 2025.
-        \item Mascha Deikova. ``Adobe Firefly Sound Generator Debuts -- Custom SFX Guided by Your Voice.'' \textit{CineD}, June 27, 2025.
-        \item ``Hugo Flores García: AI and the Art of Sound.'' \textit{Northwestern University Center for Human-Computer Interaction + Design}, Featured PhD Students, 2025.
-        \item Matthias Bastian. ``Adobe's new AI tool lets sound designers create audio by humming and mimicking sounds.'' \textit{The Decoder}, Dec 22, 2024.
-        \item Frederic Lardinois. ``Adobe's Project Super Sonic uses AI to generate sound effects for your videos.'' \textit{TechCrunch}, Oct 15, 2024.
-        \item Hannah Edgar. ``An AI cyborg and an orchestra are about to collide onstage in Chicago.'' \textit{WBEZ Chicago}, Mar 11, 2024.
-        \item Michelle Mohney. ``Centering Sound Artists in Generative Music.'' \textit{Northwestern Engineering News}, Feb 7, 2024.
-        \item ``Building Tools to Enhance Creative Expression.'' \textit{Northwestern Engineering, Computer Science News}, Dec 13, 2021.
-    \end{itemize}
 \end{ResumeSection}
 
 \begin{ResumeSection}{honors and awards}
