@@ -43,8 +43,8 @@ layout: default
     .flower-nav {
       position: relative;
       width: 100%;
-      max-width: 640px;
-      height: 560px;
+      max-width: 700px;
+      height: 620px;
       margin: 1rem auto 0;
       display: flex;
       align-items: center;
@@ -78,7 +78,7 @@ layout: default
     /* mobile: a rectangular garden patch of flowers, links scattered over it */
     @media (max-width: 640px) {
       .flower-nav {
-        height: 560px;
+        height: 640px;
       }
       .fn-flower {
         position: absolute;
@@ -144,8 +144,8 @@ layout: default
     return window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
   }
 
-  // scatter links, rejecting positions that would overlap another link.
-  // desktop: a ring around the center flower. mobile: spread across the garden.
+  // scatter links, keeping them as far apart as possible.
+  // desktop: an oval ring around the center flower. mobile: spread across the garden.
   function place() {
     var r = nav.getBoundingClientRect();
     var garden = isGarden();
@@ -155,19 +155,20 @@ layout: default
         hh: el.offsetHeight / 2 + data[i].ampY + 6
       };
     });
-    var R = 10, rMin = 0;
+    var Rx = 10, Ry = 10, rMin = 0;
     if (!garden) {
       var maxHW = 0, maxHH = 0;
       foot.forEach(function (f) { if (f.hw > maxHW) maxHW = f.hw; if (f.hh > maxHH) maxHH = f.hh; });
       var fr = (flower ? flower.offsetWidth : 0) / 2;
-      R = Math.max(10, Math.min(r.width / 2 - maxHW, r.height / 2 - maxHH));
-      rMin = Math.max(0, Math.min(fr + 16, R - 1));
+      Rx = Math.max(10, r.width / 2 - maxHW);
+      Ry = Math.max(10, r.height / 2 - maxHH);
+      rMin = Math.max(0, Math.min(fr + 16, Rx - 1, Ry - 1));
     }
 
-    // an unlucky scatter can leave no room for the last links, so start over
-    // until nothing overlaps (or keep the roomiest try)
+    // each link takes the roomiest of its random spots; scatter the whole set
+    // a few times and keep the try with the widest smallest gap
     var layout = null, layoutScore = -Infinity;
-    for (var t = 0; t < 40 && layoutScore < 0; t++) {
+    for (var t = 0; t < 20; t++) {
       var placed = [], tightest = Infinity;
       for (var i = 0; i < n; i++) {
         var best = null, bestScore = -Infinity;
@@ -178,9 +179,11 @@ layout: default
             by = (Math.random() - 0.5) * Math.max(0, r.height - 2 * foot[i].hh);
           } else {
             var ang = Math.random() * Math.PI * 2;
-            var rad = rMin + Math.random() * (R - rMin);
-            bx = rad * Math.cos(ang);
-            by = rad * Math.sin(ang);
+            var c = Math.cos(ang), sn = Math.sin(ang);
+            var edge = 1 / Math.sqrt(c * c / (Rx * Rx) + sn * sn / (Ry * Ry)); // ellipse filling the nav
+            var rad = rMin + Math.random() * (edge - rMin);
+            bx = rad * c;
+            by = rad * sn;
           }
           var worst = Infinity;
           for (var j = 0; j < placed.length; j++) {
@@ -191,7 +194,6 @@ layout: default
             if (sep < worst) worst = sep;
           }
           if (worst > bestScore) { bestScore = worst; best = { bx: bx, by: by }; }
-          if (worst >= 0) break; // found a non-overlapping spot
         }
         if (bestScore < tightest) tightest = bestScore;
         placed.push({ i: i, bx: best.bx, by: best.by });
