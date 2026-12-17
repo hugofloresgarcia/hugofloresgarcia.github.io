@@ -78,7 +78,7 @@ layout: default
     /* mobile: a rectangular garden patch of flowers, links scattered over it */
     @media (max-width: 640px) {
       .flower-nav {
-        height: 480px;
+        height: 520px;
       }
       .fn-flower {
         position: absolute;
@@ -106,6 +106,7 @@ layout: default
   <a class="fn-item" href="/art/tunes">tunes 🎶</a>
   <a class="fn-item" href="/instruments">instruments 🕹️</a>
   <a class="fn-item" href="/pedals">pedals 🎛️</a>
+  <a class="fn-item" href="https://floreselectronics.com">flores electronics 🌼</a>
   <a class="fn-item" href="/research">research 🧪</a>
   <a class="fn-item" href="https://scholar.google.com.ph/citations?user=CZ39htEAAAAJ">publications 📚</a>
   <a class="fn-item" href="/assets/cv.pdf">cv 🧑🏾‍🎓</a>
@@ -162,35 +163,44 @@ layout: default
       rMin = Math.max(0, Math.min(fr + 16, R - 1));
     }
 
-    var placed = [];
-    for (var i = 0; i < n; i++) {
-      var best = null, bestScore = -Infinity;
-      for (var k = 0; k < 180; k++) {
-        var bx, by;
-        if (garden) {
-          bx = (Math.random() - 0.5) * Math.max(0, r.width - 2 * foot[i].hw);
-          by = (Math.random() - 0.5) * Math.max(0, r.height - 2 * foot[i].hh);
-        } else {
-          var ang = Math.random() * Math.PI * 2;
-          var rad = rMin + Math.random() * (R - rMin);
-          bx = rad * Math.cos(ang);
-          by = rad * Math.sin(ang);
+    // an unlucky scatter can leave no room for the last links, so start over
+    // until nothing overlaps (or keep the roomiest try)
+    var layout = null, layoutScore = -Infinity;
+    for (var t = 0; t < 40 && layoutScore < 0; t++) {
+      var placed = [], tightest = Infinity;
+      for (var i = 0; i < n; i++) {
+        var best = null, bestScore = -Infinity;
+        for (var k = 0; k < 180; k++) {
+          var bx, by;
+          if (garden) {
+            bx = (Math.random() - 0.5) * Math.max(0, r.width - 2 * foot[i].hw);
+            by = (Math.random() - 0.5) * Math.max(0, r.height - 2 * foot[i].hh);
+          } else {
+            var ang = Math.random() * Math.PI * 2;
+            var rad = rMin + Math.random() * (R - rMin);
+            bx = rad * Math.cos(ang);
+            by = rad * Math.sin(ang);
+          }
+          var worst = Infinity;
+          for (var j = 0; j < placed.length; j++) {
+            var pj = placed[j];
+            var sepX = Math.abs(bx - pj.bx) - (foot[i].hw + foot[pj.i].hw);
+            var sepY = Math.abs(by - pj.by) - (foot[i].hh + foot[pj.i].hh);
+            var sep = Math.max(sepX, sepY); // >= 0 means the boxes don't overlap
+            if (sep < worst) worst = sep;
+          }
+          if (worst > bestScore) { bestScore = worst; best = { bx: bx, by: by }; }
+          if (worst >= 0) break; // found a non-overlapping spot
         }
-        var worst = Infinity;
-        for (var j = 0; j < placed.length; j++) {
-          var pj = placed[j];
-          var sepX = Math.abs(bx - pj.bx) - (foot[i].hw + foot[pj.i].hw);
-          var sepY = Math.abs(by - pj.by) - (foot[i].hh + foot[pj.i].hh);
-          var sep = Math.max(sepX, sepY); // >= 0 means the boxes don't overlap
-          if (sep < worst) worst = sep;
-        }
-        if (worst > bestScore) { bestScore = worst; best = { bx: bx, by: by }; }
-        if (worst >= 0) break; // found a non-overlapping spot
+        if (bestScore < tightest) tightest = bestScore;
+        placed.push({ i: i, bx: best.bx, by: best.by });
       }
-      data[i].baseX = best.bx;
-      data[i].baseY = best.by;
-      placed.push({ i: i, bx: best.bx, by: best.by });
+      if (!layout || tightest > layoutScore) { layout = placed; layoutScore = tightest; }
     }
+    layout.forEach(function (p) {
+      data[p.i].baseX = p.bx;
+      data[p.i].baseY = p.by;
+    });
   }
 
   function frame(now) {
