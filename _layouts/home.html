@@ -68,13 +68,29 @@ layout: default
       text-align: center;
       will-change: transform;
     }
-    /* the one link in the middle of the flower; the glow keeps it readable over the petals */
-    .fn-center {
+    /* bold links; the glow keeps them readable over the flowers */
+    .fn-item {
       z-index: 1;
-      font-size: 1.2em;
       font-weight: bold;
-      text-shadow: 0 0 4px #fcf9f0, 0 0 4px #fcf9f0, 0 0 8px #fcf9f0, 0 0 8px #fcf9f0;
+      text-shadow: 0 0 3px #fcf9f0, 0 0 3px #fcf9f0, 0 0 6px #fcf9f0, 0 0 6px #fcf9f0;
     }
+    .fn-center { font-size: 1.5em; } /* the one link in the middle of the flower */
+    .contact-email { font-size: 1rem; }
+
+    /* pixel sprites (see /assets/js/sprites.js), marching in two steps */
+    .sprite {
+      display: inline-block;
+      margin-left: 0.35em;
+      vertical-align: middle;
+      animation: sprite-march 1.2s steps(1) infinite;
+    }
+    .sprite svg { display: block; }
+    @keyframes sprite-march {
+      0%  { transform: translate(0, -1px); }
+      50% { transform: translate(2px, 1px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .sprite { animation: none; } }
+
     .fn-caption {
       display: block;
       text-align: center;
@@ -103,33 +119,34 @@ layout: default
 </head>
 
 <div class="flower-nav">
-  <a class="fn-item fn-center" href="/bio">bio 👋</a>
-  <a class="fn-item" href="/art/improvised-music">improvised music 🌀</a>
-  <a class="fn-item" href="/performances">performances 🎸</a>
-  <a class="fn-item" href="https://cabezadechivo.com">cabeza de chivo 🐐</a>
-  <a class="fn-item" href="/art/neural">with neural nets 🧠</a>
-  <a class="fn-item" href="/art/web-sketches">web sketches 🕸️</a>
-  <a class="fn-item" href="/art/live-coding">live coding 💻</a>
+  <a class="fn-item fn-center" data-sprite="alien" href="/bio">bio</a>
+  <a class="fn-item" data-sprite="spiral" href="/art/improvised-music">improvised music</a>
+  <a class="fn-item" data-sprite="guitar" href="/performances">performances</a>
+  <a class="fn-item" data-sprite="goat" href="https://cabezadechivo.com">cabeza de chivo</a>
+  <a class="fn-item" data-sprite="brain" href="/art/neural">with neural nets</a>
+  <a class="fn-item" data-sprite="spider" href="/art/web-sketches">web sketches</a>
+  <a class="fn-item" data-sprite="terminal" href="/art/live-coding">live coding</a>
 
   <div class="fn-flower" id="bouquet" aria-hidden="true"></div>
 
-  <a class="fn-item" href="/aguante-tacuazin/">¡aguante tacuazín! 🦝</a>
-  <a class="fn-item" href="/art/tunes">tunes 🎶</a>
-  <a class="fn-item" href="/instruments">instruments 🕹️</a>
-  <a class="fn-item" href="/pedals">pedals 🎛️</a>
-  <a class="fn-item" href="https://floreselectronics.com">flores electronics 🌼</a>
-  <a class="fn-item" href="/research">research 🧪</a>
-  <a class="fn-item" href="https://scholar.google.com.ph/citations?user=CZ39htEAAAAJ">publications 📚</a>
-  <a class="fn-item" href="/assets/cv.pdf">cv 🧑🏾‍🎓</a>
-  <a class="fn-item" href="https://instagram.com/hugofloresgarcia">instagram 📷</a>
+  <a class="fn-item" data-sprite="tacuazin" href="/aguante-tacuazin/">¡aguante tacuazín!</a>
+  <a class="fn-item" data-sprite="notes" href="/art/tunes">tunes</a>
+  <a class="fn-item" data-sprite="joystick" href="/instruments">instruments</a>
+  <a class="fn-item" data-sprite="pedal" href="/pedals">pedals</a>
+  <a class="fn-item" data-sprite="flower" href="https://floreselectronics.com">flores electronics</a>
+  <a class="fn-item" data-sprite="flask" href="/research">research</a>
+  <a class="fn-item" data-sprite="book" href="https://scholar.google.com.ph/citations?user=CZ39htEAAAAJ">publications</a>
+  <a class="fn-item" data-sprite="graduate" href="/assets/cv.pdf">cv</a>
+  <a class="fn-item" data-sprite="camera" href="https://instagram.com/hugofloresgarcia">instagram</a>
   <div class="fn-item">
     <details class="contact-reveal">
-      <summary>contact 📫</summary>
-      <a class="contact-email" href="mailto:mail@hugofloresgarcia.art">🌻 mail@hugofloresgarcia.art 🌻</a>
+      <summary data-sprite="envelope">contact</summary>
+      <a class="contact-email" data-sprite="flower" href="mailto:mail@hugofloresgarcia.art">mail@hugofloresgarcia.art</a>
     </details>
   </div>
 </div>
 
+<script src="/assets/js/sprites.js"></script>
 <script>
 (function () {
   var nav = document.querySelector('.flower-nav');
