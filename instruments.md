@@ -1,9 +1,7 @@
 ---
 layout: page
-title: instruments
+title: software instruments
 ---
-
-<p><em>the highlights (chivo dub, cloudchoir, layercake and more) now live at <a href="https://floreselectronics.com">flores electronics</a>, the family workshop i run with my brother daniel. everything else stays here.</em></p>
 
 # software
 
