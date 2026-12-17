@@ -68,6 +68,13 @@ layout: default
       text-align: center;
       will-change: transform;
     }
+    /* the one link in the middle of the flower; the glow keeps it readable over the petals */
+    .fn-center {
+      z-index: 1;
+      font-size: 1.2em;
+      font-weight: bold;
+      text-shadow: 0 0 4px #fcf9f0, 0 0 4px #fcf9f0, 0 0 8px #fcf9f0, 0 0 8px #fcf9f0;
+    }
     .fn-caption {
       display: block;
       text-align: center;
@@ -96,7 +103,7 @@ layout: default
 </head>
 
 <div class="flower-nav">
-  <a class="fn-item" href="/bio">bio 👋</a>
+  <a class="fn-item fn-center" href="/bio">bio 👋</a>
   <a class="fn-item" href="/art/improvised-music">improvised music 🌀</a>
   <a class="fn-item" href="/performances">performances 🎸</a>
   <a class="fn-item" href="https://cabezadechivo.com">cabeza de chivo 🐐</a>
@@ -133,7 +140,10 @@ layout: default
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // per-link gentle sway (leaf in a breeze); baseX/baseY set by place()
-  var data = items.map(function () {
+  var data = items.map(function (el) {
+    if (el.classList.contains('fn-center')) { // stays put in the middle
+      return { center: true, baseX: 0, baseY: 0, phase: 0, speed: 0.0008, ampX: 3, ampY: 2, tilt: 2 };
+    }
     return {
       baseX: 0, baseY: 0,
       phase: Math.random() * Math.PI * 2,
@@ -168,6 +178,7 @@ layout: default
     for (var t = 0; t < 20; t++) {
       var placed = [], tightest = Infinity;
       for (var i = 0; i < n; i++) {
+        if (data[i].center) { placed.push({ i: i, bx: 0, by: 0 }); continue; } // first in the markup, so the rest avoid it
         var best = null, bestScore = -Infinity;
         for (var k = 0; k < 180; k++) {
           var bx, by;
