@@ -42,10 +42,11 @@ layout: default
     /* navbar links orbiting the spinning flower (positions set by JS) */
     .flower-nav {
       position: relative;
-      width: 100%;
-      max-width: 700px;
-      height: 620px;
-      margin: 1rem auto 0;
+      left: 50%;
+      transform: translateX(-50%); /* may be wider than the text column */
+      width: min(94vw, 900px);
+      height: 640px;
+      margin: 1rem 0 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -78,7 +79,8 @@ layout: default
     /* mobile: a rectangular garden patch of flowers, links scattered over it */
     @media (max-width: 640px) {
       .flower-nav {
-        height: 640px;
+        width: 100%;
+        height: 700px;
       }
       .fn-flower {
         position: absolute;
@@ -94,6 +96,7 @@ layout: default
 </head>
 
 <div class="flower-nav">
+  <a class="fn-item" href="/bio">bio 👋</a>
   <a class="fn-item" href="/art/improvised-music">improvised music 🌀</a>
   <a class="fn-item" href="/performances">performances 🎸</a>
   <a class="fn-item" href="https://cabezadechivo.com">cabeza de chivo 🐐</a>
@@ -111,6 +114,7 @@ layout: default
   <a class="fn-item" href="/research">research 🧪</a>
   <a class="fn-item" href="https://scholar.google.com.ph/citations?user=CZ39htEAAAAJ">publications 📚</a>
   <a class="fn-item" href="/assets/cv.pdf">cv 🧑🏾‍🎓</a>
+  <a class="fn-item" href="https://instagram.com/hugofloresgarcia">instagram 📷</a>
   <div class="fn-item">
     <details class="contact-reveal">
       <summary>contact 📫</summary>
@@ -155,15 +159,8 @@ layout: default
         hh: el.offsetHeight / 2 + data[i].ampY + 6
       };
     });
-    var Rx = 10, Ry = 10, rMin = 0;
-    if (!garden) {
-      var maxHW = 0, maxHH = 0;
-      foot.forEach(function (f) { if (f.hw > maxHW) maxHW = f.hw; if (f.hh > maxHH) maxHH = f.hh; });
-      var fr = (flower ? flower.offsetWidth : 0) / 2;
-      Rx = Math.max(10, r.width / 2 - maxHW);
-      Ry = Math.max(10, r.height / 2 - maxHH);
-      rMin = Math.max(0, Math.min(fr + 16, Rx - 1, Ry - 1));
-    }
+    var circle = 0; // radius the links must stay out of (the garden has none)
+    if (!garden) circle = (flower ? flower.offsetWidth : 0) / 2 + 8;
 
     // each link takes the roomiest of its random spots; scatter the whole set
     // a few times and keep the try with the widest smallest gap
@@ -178,12 +175,10 @@ layout: default
             bx = (Math.random() - 0.5) * Math.max(0, r.width - 2 * foot[i].hw);
             by = (Math.random() - 0.5) * Math.max(0, r.height - 2 * foot[i].hh);
           } else {
-            var ang = Math.random() * Math.PI * 2;
-            var c = Math.cos(ang), sn = Math.sin(ang);
-            var edge = 1 / Math.sqrt(c * c / (Rx * Rx) + sn * sn / (Ry * Ry)); // ellipse filling the nav
-            var rad = rMin + Math.random() * (edge - rMin);
-            bx = rad * c;
-            by = rad * sn;
+            // anywhere in an oval filling the nav
+            var ang = Math.random() * Math.PI * 2, rad = Math.sqrt(Math.random());
+            bx = rad * Math.cos(ang) * Math.max(10, r.width / 2 - foot[i].hw);
+            by = rad * Math.sin(ang) * Math.max(10, r.height / 2 - foot[i].hh);
           }
           var worst = Infinity;
           for (var j = 0; j < placed.length; j++) {
@@ -193,6 +188,9 @@ layout: default
             var sep = Math.max(sepX, sepY); // >= 0 means the boxes don't overlap
             if (sep < worst) worst = sep;
           }
+          // distance from the circle's center to the nearest point of the link
+          var inner = Math.hypot(Math.max(0, Math.abs(bx) - foot[i].hw), Math.max(0, Math.abs(by) - foot[i].hh)) - circle;
+          if (inner < 0) worst = Math.min(worst, inner - 1000); // only if nothing else fits
           if (worst > bestScore) { bestScore = worst; best = { bx: bx, by: by }; }
         }
         if (bestScore < tightest) tightest = bestScore;
@@ -235,9 +233,3 @@ layout: default
 <script src="/assets/js/bouquet.js"></script>
 
 {{ content }}
-
-  
-
-<div id="wormhole"></div>
-
-<script src="/wormhole.js"></script>
