@@ -319,3 +319,12 @@ $archive-muted: #6b6b6b;
   right: 2%;
   left: auto;
 }
+
+.tune {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  img { width: 120px; height: 120px; flex: none; margin: 0; object-fit: cover; }
+  audio, iframe { flex: 1; min-width: 0; }
+}
